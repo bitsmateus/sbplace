@@ -50,6 +50,14 @@ export default async function PedidoPage({ params }) {
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">Pedido {orderCode(order)}</h1>
         <OrderStatusBadge status={order.status} />
+        <a
+          href={`/admin/pedidos/${order.id}/imprimir`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-auto inline-flex h-10 items-center justify-center rounded-full border border-line px-5 text-sm text-paper transition hover:border-mist"
+        >
+          Imprimir pedido
+        </a>
       </div>
       <p className="mt-1 text-sm text-mist">Feito em {formatDate(order.createdAt)}</p>
 
